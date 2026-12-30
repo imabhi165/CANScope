@@ -3,7 +3,7 @@
 
 #include <linux/can.h>
 #include <stdio.h>
-
+#include <time.h>
 static void print_can_id(canid_t can_id) {
   if (can_id & CAN_ERR_FLAG) {
     printf("Frame Type : Error\n");
@@ -42,8 +42,17 @@ static void print_frame_timestamp(const struct timespec *timestamp,
     return;
   }
 
-  printf("Timestamp  : %lld.%09ld\n", (long long)timestamp->tv_sec,
-         timestamp->tv_nsec);
+  struct tm time_info;
+  char time_str[32];
+
+  if (localtime_r(&timestamp->tv_sec, &time_info) == NULL) {
+    printf("Timestamp  : Conversion failed\n");
+    return;
+  }
+
+  strftime(time_str, sizeof(time_str), "%Y-%m-%d %H:%M:%S", &time_info);
+
+  printf("Timestamp  : %s.%03ld\n", time_str, timestamp->tv_nsec / 1000000);
 
   printf("Timestamp source: %s\n",
          is_kernel_timestamp ? "Kernel" : "Userspace fallback");
