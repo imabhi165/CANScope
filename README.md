@@ -171,18 +171,4 @@ This validates the virtual interface and CAN utilities; it does not yet exercise
 - [Requirements](docs/requirements.md)
 - [Architecture decision record 0001](docs/decisions/0001-initial-architecture.md)
 
-## Current status
 
-- [x] Repository and initial scope
-- [x] Problem statement and proposed architecture
-- [x] Milestones and development setup
-- [ ] C SocketCAN capture agent
-- [ ] C-to-Go IPC
-- [ ] DBC parsing and decoding
-- [ ] PostgreSQL persistence and APIs
-- [ ] WebSocket streaming and dashboard
-- [ ] CI and deployment
-
-## License
-
-No license has been selected yet. Until a license is added, no open-source reuse permission is granted by default.
